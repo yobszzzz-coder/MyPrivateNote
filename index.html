@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>My Private Notes</title>
+    <!-- TAMBAHAN: Tag viewport agar sesuai perangkat -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         /* STYLE UNTUK BACKGROUND VIDEO */
         #bgVideo {
@@ -21,9 +21,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             color: white;
+            padding: 15px; /* TAMBAHAN: Beri jarak di layar kecil */
+            box-sizing: border-box; /* TAMBAHAN: Agar ukuran tidak melebihi layar */
         }
 
         /* STYLE BOX LOGIN & REGISTER */
@@ -31,14 +33,17 @@
             background: rgba(30, 30, 50, 0.9);
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 8px 32px rgba20, 55, 55, 1.5);
+            box-shadow: 0 8px 32px rgba(20, 55, 55, 1.5);
             width: 300px;
+            max-width: 100%; /* TAMBAHAN: Lebar maksimal mengikuti layar */
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.1);
+            box-sizing: border-box; /* TAMBAHAN: Agar padding tidak menambah lebar total */
         }
         h2 {
             color: #f1f1f1;
             margin-bottom: 25px;
+            font-size: clamp(1.3rem, 4vw, 1.8rem); /* TAMBAHAN: Ukuran teks responsif */
         }
         input[type="text"], input[type="password"] {
             width: 100%;
@@ -49,12 +54,14 @@
             border-radius: 8px;
             color: white;
             box-sizing: border-box;
+            font-size: clamp(0.9rem, 2.5vw, 1rem); /* TAMBAHAN: Ukuran teks input responsif */
         }
         input::placeholder { color: #aaa; }
         .show-password {
             text-align: left;
             margin: 5px 0 15px 0;
             font-size: 14px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem); /* TAMBAHAN */
             color: #ccc;
         }
         button {
@@ -66,6 +73,7 @@
             border-radius: 8px;
             cursor: pointer;
             font-size: 16px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem); /* TAMBAHAN */
             font-weight: bold;
         }
         button:hover {
@@ -76,10 +84,12 @@
             margin-top: 15px;
             font-weight: bold;
             display: none;
+            font-size: clamp(0.8rem, 2vw, 0.9rem); /* TAMBAHAN */
         }
         .link-text {
             margin-top: 20px;
             font-size: 14px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem); /* TAMBAHAN */
             color: #ccc;
         }
         .link-text a {
@@ -98,10 +108,13 @@
             box-shadow: 0 10px 40px rgba(0,0,0,0.7);
             border: 1px solid #333;
             width: 400px;
+            max-width: 100%; /* TAMBAHAN: Lebar maksimal mengikuti layar */
             display: none;
+            box-sizing: border-box; /* TAMBAHAN */
         }
         .notes-title {
             font-size: 24px;
+            font-size: clamp(1.3rem, 4vw, 1.8rem); /* TAMBAHAN */
             margin-bottom: 10px;
             color: #e0e0e0;
             text-align: center;
@@ -111,31 +124,35 @@
             color: #00f5d4;
             margin-bottom: 20px;
             font-size: 14px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem); /* TAMBAHAN */
         }
         textarea {
             width: 100%;
             height: 250px;
+            min-height: 200px; /* TAMBAHAN: Tinggi minimal di layar kecil */
             background: #16213e;
             border: 1px solid #333;
             border-radius: 10px;
             color: #fff;
             padding: 15px;
             font-size: 16px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem); /* TAMBAHAN */
             box-sizing: border-box;
             resize: none;
         }
         .btn-group {
             display: flex;
+            flex-wrap: wrap; /* TAMBAHAN: Tombol turun ke bawah jika tidak muat */
             gap: 10px;
             margin-top: 15px;
         }
         .btn-save {
             background: linear-gradient(45deg, #00c9ff, #00a8ff);
-            flex: 1;
+            flex: 1 1 120px; /* TAMBAHAN: Ukuran fleksibel */
         }
         .btn-clear {
             background: linear-gradient(45deg, #ff9800, #ff5722);
-            flex: 1;
+            flex: 1 1 120px; /* TAMBAHAN: Ukuran fleksibel */
         }
         .btn-keluar {
             margin-top: 10px;
@@ -146,6 +163,7 @@
             margin-top: 10px;
             color: #00f5d4;
             font-size: 14px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem); /* TAMBAHAN */
             display: none;
         }
     </style>
@@ -373,16 +391,4 @@
         
         // Tampilkan notifikasi
         const status = document.getElementById("statusSave");
-        status.style.display = "block";
-        setTimeout(() => { status.style.display = "none"; }, 1500);
-    }
-
-    // Hapus tulisan di layar
-    function hapusTulisan() {
-        document.getElementById("textArea").value = "";
-    }
-
-</script>
-
-</body>
-</html>
+        status.style
